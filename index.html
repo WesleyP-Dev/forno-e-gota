@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forno &amp; Gota — Vitrine Artesanal de Cookies</title>
+  <meta
+    name="description"
+    content="Forno &amp; Gota: vitrine editorial fictícia de cookies artesanais em pequenos lotes. Catálogo de demonstração com carrinho simulado."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
+
+  <div class="demo-ribbon" role="note">
+    <span>Vitrine fictícia de demonstração · Sem coleta de dados e sem cobrança real</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Forno &amp; Gota — Início">
+        <span class="brand-mark" aria-hidden="true">FG</span>
+        <span class="brand-text">
+          <strong>Forno &amp; Gota</strong>
+          <small>Confeitaria Editorial</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#sobre">Nossa fornada</a>
+        <a href="#creditos">Créditos</a>
+      </nav>
+
+      <button
+        type="button"
+        class="cart-trigger"
+        id="openCartBtn"
+        aria-label="Abrir sacola de cookies"
+        aria-controls="cartDrawer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="cart-trigger-label">Sacola</span>
+        <span class="cart-badge" id="cartCountBadge" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-on-load">
+          <p class="eyebrow">Edição de vitrine · Fornada do dia</p>
+          <h1 id="heroTitle">Cookies artesanais de borda dourada e centro macio.</h1>
+          <p class="hero-lead">
+            Uma curadoria editorial fictícia para apresentar sabores em pequenos lotes,
+            feita com manteiga tostada, cacau intenso e caramelo artesanal.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogo">Explorar sabores</a>
+            <a class="btn btn-ghost" href="#sobre">Como funciona</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Paleta 60 · 30 · 10</dt>
+              <dd>Creme, cacau e caramelo</dd>
+            </div>
+            <div>
+              <dt>6 receitas</dt>
+              <dd>Catálogo ilustrativo em BRL</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media reveal-on-load">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Chocolate_Chip_Cookies_%28Unsplash%29.jpg/960px-Chocolate_Chip_Cookies_%28Unsplash%29.jpg"
+            alt="Cookies artesanais com gotas de chocolate empilhados sobre superfície clara"
+            width="960"
+            height="640"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="tag-pill">Fornada fictícia</span>
+            <span>Textura crocante por fora, macia por dentro</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Nossos sabores</p>
+            <h2 id="catalogTitle">Catálogo de cookies</h2>
+          </div>
+          <p class="section-note">
+            Valores fictícios em reais (BRL) para demonstração de vitrine e sacola.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="toolbar" aria-label="Filtrar cookies por categoria">
+          <button type="button" class="filter-chip is-active" data-category="todos" aria-pressed="true">
+            Todos
+          </button>
+          <button type="button" class="filter-chip" data-category="classicos" aria-pressed="false">
+            Clássicos
+          </button>
+          <button type="button" class="filter-chip" data-category="recheados" aria-pressed="false">
+            Recheados
+          </button>
+          <button type="button" class="filter-chip" data-category="especiais" aria-pressed="false">
+            Especiais
+          </button>
+          <button type="button" class="filter-chip" data-category="caixas" aria-pressed="false">
+            Caixas
+          </button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="story-section" id="sobre" aria-labelledby="storyTitle">
+      <div class="container story-grid">
+        <div class="story-card reveal-on-scroll">
+          <p class="eyebrow">Sobre esta demonstração</p>
+          <h2 id="storyTitle">Uma vitrine pensada para encantar no celular e no computador.</h2>
+          <p>
+            A <strong>Forno &amp; Gota</strong> é uma marca fictícia criada para ilustrar como um
+            catálogo de confeitaria artesanal pode unir leitura confortável, fotografia real de
+            alimentos e compra simulada sem atrito.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-index">01</span>
+            <h3>Equilíbrio 60 · 30 · 10</h3>
+            <p>Creme acolhedor como base (60%), marrom cacau na estrutura (30%) e caramelo nos destaques (10%).</p>
+          </article>
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-index">02</span>
+            <h3>Toque confortável</h3>
+            <p>Botões, filtros e controles de quantidade com área mínima de 44px para uso fácil com o polegar.</p>
+          </article>
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-index">03</span>
+            <h3>Pedido simulado</h3>
+            <p>Adicione cookies, ajuste quantidades e teste a finalização sem enviar dados ou realizar cobranças.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="creditos">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Forno &amp; Gota</strong>
+        <p>
+          Projeto demonstrativo fictício em HTML, CSS e JavaScript puro.
+          Sabores, preços e pedidos são meramente ilustrativos.
+        </p>
+      </div>
+
+      <div class="footer-credits">
+        <h3>Créditos das fotografias (Wikimedia Commons)</h3>
+        <ul>
+          <li>
+            <strong>Gotas de Cacau / Hero:</strong> Erol Ahmed (Unsplash via Wikimedia Commons),
+            <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Cookies_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">CC0</a>.
+          </li>
+          <li>
+            <strong>Clássico da Casa:</strong> Renee Comet,
+            <a href="https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookie.jpg" target="_blank" rel="noopener noreferrer">Domínio Público</a>.
+          </li>
+          <li>
+            <strong>Caramelo &amp; Nozes:</strong> Rdsmith4,
+            <a href="https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>.
+          </li>
+          <li>
+            <strong>Duplo Cacau Belga:</strong> Rooth N,
+            <a href="https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_dipped_in_chocolate.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+          </li>
+          <li>
+            <strong>Matcha &amp; Chocolate Branco:</strong> jam343,
+            <a href="https://commons.wikimedia.org/wiki/File:Matcha_cookies.jpg" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop & Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">Sacola fictícia</p>
+        <h2 id="cartDrawerTitle">Seu pedido</h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Fechar sacola">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartBody">
+      <!-- Renderizado via app.js -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Total estimado</span>
+        <strong id="cartTotalValue">R$ 0,00</strong>
+      </div>
+      <p class="sim-disclaimer">
+        Simulação visual: nenhum dado pessoal é coletado e não há pagamento real.
+      </p>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">
+          Simular finalização
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="clearCartBtn">
+          Esvaziar sacola
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
